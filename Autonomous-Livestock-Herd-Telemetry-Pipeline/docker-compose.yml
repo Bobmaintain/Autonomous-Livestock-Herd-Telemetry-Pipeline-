@@ -1,0 +1,9 @@
+services:
+  pipeline:
+    build: .
+    environment:
+      DATABASE_URL: sqlite:////app/herd_telemetry.db
+      INPUT_CSV: /app/data/raw/raw_iot_collars.csv
+    volumes:
+      - ./data:/app/data
+      - ./herd_telemetry.db:/app/herd_telemetry.db

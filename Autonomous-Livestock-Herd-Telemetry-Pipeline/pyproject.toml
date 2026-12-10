@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "herd-telemetry-pipeline"
+version = "1.0.0"
+description = "Auditable livestock IoT telemetry ETL pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+postgres = ["sqlalchemy>=2.0", "psycopg[binary]>=3.1"]
+dashboard = ["streamlit>=1.30"]
+dev = ["pytest>=7.4", "ruff>=0.3"]
+
+[project.scripts]
+herd-telemetry = "herd_telemetry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
